@@ -1,0 +1,5 @@
+<library path="pfa_gimbal_hardware">
+  <class name="pfa_control/PfaGimbalHardware" type="pfa_control::PfaGimbalHardware" base_class_type="hardware_interface::SystemInterface">
+    <description>PFA Gimbal Hardware Interface for simulated gimbal control</description>
+  </class>
+</library>

@@ -1,0 +1,65 @@
+/armor_detector:
+  ros__parameters:
+    # Enable debug image/topic publishing
+    debug: true
+
+    # Basic detection params (aligned with rm_vision defaults)
+    detect_color: 0            # 0-RED, 1-BLUE
+    binary_thres: 78
+
+    light.min_ratio: 0.1
+    light.min_fill_ratio: 0.6
+    armor.min_light_ratio: 0.8
+
+    classifier_threshold: 0.6
+    ignore_classes: ["negative"]
+
+/armor_tracker:
+  ros__parameters:
+    # Unify target frame with pfa_control: use world
+    target_frame: world
+    max_armor_distance: 15.0
+
+    ekf:
+      # Process noise (Q) bounds: increase max to allow more uncertainty when needed
+      sigma2_q_xyz_max: 5.0
+      sigma2_q_xyz_min: 1.0
+      sigma2_q_yaw_max: 12.0
+      sigma2_q_yaw_min: 3.0
+      # Process noise for radius / shape
+      sigma2_q_r: 80.0
+
+      # Measurement noise (R) scaling: raise these so transient/outlier measurements
+      # have less immediate effect on the EKF (more smoothing)
+      r_xyz_factor: 0.006   # was 6e-4 -> 10x larger
+      r_yaw: 0.04          # was 8e-3 -> ~5x larger
+
+    tracker:
+      max_match_distance: 0.5
+      max_match_yaw_diff: 0.8
+      tracking_thres: 5
+      lost_time_thres: 1.0
+
+# 新增：云台模拟约束参数
+/ballistic_solver:
+  ros__parameters:
+    # 云台运动限制
+    max_yaw_velocity: 1.5        # 最大yaw角速度 rad/s
+    max_pitch_velocity: 1.0      # 最大pitch角速度 rad/s
+    max_yaw_range: 2.094         # 最大yaw运动范围 ±120° (rad)
+    max_pitch_range: 1.309       # 最大pitch运动范围 ±75° (rad)
+    min_pitch_angle: -1.047      # 最小pitch角度 -60° (rad)
+    max_pitch_angle: 0.524       # 最大pitch角度 30° (rad)
+    
+    # 视野约束参数
+    camera_fov_h: 1.047          # 水平视野60° (rad)
+    camera_fov_v: 0.785          # 垂直视野45° (rad)
+    max_target_distance: 8.0     # 最大目标距离8m
+    
+    # 基本弹道参数
+    projectile_velocity: 30.0
+    gravity: 9.81
+    barrel_length: 0.15
+    barrel_frame: "barrel"
+    world_frame: "world"
+    debug_output: true

@@ -1,0 +1,6 @@
+aim_bridge:
+  ros__parameters:
+    controller_topic: /position_controller/command
+    joints:
+      - yaw_joint
+      - pitch_joint
